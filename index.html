@@ -18,7 +18,7 @@
     <div class="brand">
       <div class="logo">PIUM<span>!</span></div>
       <div class="tag">LÁSER TAG AR</div>
-      <p class="lead">Tu celular es el láser. Tu casa es la arena.</p>
+      <p class="lead">Tu celular es el arma. Tu casa es la arena.</p>
     </div>
     <div class="home-actions">
       <label class="field"><span>Tu apodo</span>
@@ -39,8 +39,9 @@
 <!-- ====== ARMAS ====== -->
 <section id="s-guns" class="screen">
   <div class="panel wide">
-    <h2>Elige tu láser</h2>
+    <h2>Elige tu arma principal</h2>
     <div class="guns" id="gun-list"></div>
+    <p class="status">Además llevas siempre la pistola <b>Puma</b> como arma secundaria. En la partida cambias con el botón ⇄.</p>
     <button class="btn cyan" data-go="back">Listo</button>
   </div>
 </section>
@@ -53,7 +54,8 @@
       <li><b>Duelo:</b> uno crea la sala y le pasa el código de 4 letras al otro. Los dos necesitan internet.</li>
       <li>Sostén el celular <b>echado</b> (horizontal), como una cámara.</li>
       <li>Apunta la mira al cuerpo de tu rival y presiona <b>FUEGO</b>. La cabeza hace más daño.</li>
-      <li><b>MIRA</b> acerca la imagen y da más precisión. <b>↻</b> recarga. <b>✹</b> lanza una bomba de pulso.</li>
+      <li><b>MIRA</b> apunta con más precisión (en el francotirador abre la mira telescópica). <b>↻</b> recarga. <b>⇄</b> cambia entre tu arma principal y la pistola. <b>✹</b> lanza una granada.</li>
+      <li>Cada arma es distinta: el fusil y el subfusil disparan en ráfaga si mantienes FUEGO; la escopeta y el subfusil pegan fuerte de cerca; el francotirador sirve de lejos.</li>
       <li>Cada uno tiene 500 de vida. Cada eliminación vale 1 punto. Gana quien tenga más puntos al acabar el tiempo.</li>
       <li><b>Solo:</b> gira con el celular para encontrar los drones y destrúyelos antes de que disparen.</li>
     </ol>
@@ -89,6 +91,7 @@
 
 <!-- ====== HUD DE JUEGO ====== -->
 <section id="s-game" class="screen hud">
+  <div class="scope" id="scope"><i></i></div>
   <div class="vignette" id="vig"></div>
   <div class="top">
     <button class="pause" id="b-pause" aria-label="Menú">II</button>
@@ -98,7 +101,7 @@
       <div class="foe-hp"><i id="foe-hp"></i></div></div>
   </div>
   <div class="bar hp"><b id="hp-n">500</b><div class="tube"><i id="hp-bar"></i></div><span>VIDA</span></div>
-  <div class="bar am"><b id="am-n">30</b><div class="tube"><i id="am-bar"></i></div><span>CARGA</span></div>
+  <div class="bar am"><b id="am-n">30</b><div class="tube"><i id="am-bar"></i></div><span id="am-l">BALAS</span></div>
 
   <div class="cross" id="cross">
     <svg viewBox="-50 -50 100 100"><circle r="3" class="dot"/><g class="ticks">
@@ -114,6 +117,7 @@
 
   <div class="pad left">
     <button class="rb sm" id="b-nade">✹<i id="nade-n">2</i></button>
+    <button class="rb sm" id="b-swap">⇄</button>
     <button class="rb sm" id="b-reload">↻</button>
     <button class="rb" id="b-aim">MIRA</button>
   </div>

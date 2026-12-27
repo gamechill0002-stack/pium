@@ -9,9 +9,12 @@ if [ -z "$SRC" ]; then
   (cd "$SRC" && npm init -y >/dev/null && npm install --no-audit --no-fund three@0.172.0 @mediapipe/tasks-vision@0.10.21 @supabase/supabase-js@2.121.0 >/dev/null)
 fi
 NM="$SRC/node_modules"
-rm -rf _site && mkdir -p _site/vendor/wasm
+rm -rf _site && mkdir -p _site/vendor/wasm _site/vendor/jsm/loaders _site/vendor/jsm/utils _site/vendor/jsm/environments _site/armas
 for f in index.html estilo.css juego.js; do sed "s/__BUILD__/$BUILD/g" "$f" > "_site/$f"; done
 cp "$NM/three/build/three.module.min.js" "$NM/three/build/three.core.min.js" _site/vendor/
+J="$NM/three/examples/jsm"
+cp "$J/loaders/GLTFLoader.js" _site/vendor/jsm/loaders/ && cp "$J/utils/BufferGeometryUtils.js" _site/vendor/jsm/utils/ && cp "$J/environments/RoomEnvironment.js" _site/vendor/jsm/environments/
+if [ -d armas ]; then cp armas/* _site/armas/; else cp a_*.glb t_*.webp _site/armas/; fi   # en el repo van en la raíz
 cp "$NM/@mediapipe/tasks-vision/vision_bundle.mjs" _site/vendor/
 cp "$NM/@mediapipe/tasks-vision/wasm/"* _site/vendor/wasm/
 cp "$NM/@supabase/supabase-js/dist/umd/supabase.js" _site/vendor/

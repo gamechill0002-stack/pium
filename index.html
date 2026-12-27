@@ -91,7 +91,33 @@
 
 <!-- ====== HUD DE JUEGO ====== -->
 <section id="s-game" class="screen hud">
-  <div class="scope" id="scope"><i></i></div>
+  <div class="scope" id="scope"><svg viewBox="-800 -450 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sc-sh"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".76" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".98"/></radialGradient>
+      <radialGradient id="sc-tint"><stop offset="0" stop-color="#9fd6ff" stop-opacity=".0"/><stop offset=".8" stop-color="#7fc4ff" stop-opacity=".05"/><stop offset="1" stop-color="#5aa8ff" stop-opacity=".14"/></radialGradient>
+      <linearGradient id="sc-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#676c74"/><stop offset=".3" stop-color="#1c1e22"/><stop offset=".68" stop-color="#040405"/><stop offset="1" stop-color="#2e3136"/></linearGradient>
+      <linearGradient id="sc-glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="sc-bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs>
+    <path fill="#030304" fill-rule="evenodd" d="M-1300-1300H1300V1300H-1300Z M0-300a300 300 0 1 0 0 600a300 300 0 1 0 0-600Z"/>
+    <circle r="400" fill="none" stroke="#1d2024" stroke-width="70" filter="url(#sc-bl)" opacity=".9"/>
+    <circle r="319" fill="none" stroke="url(#sc-rim)" stroke-width="38"/>
+    <circle r="338" fill="none" stroke="#000" stroke-width="3" opacity=".85"/>
+    <circle r="300" fill="url(#sc-tint)"/>
+    <path d="M-250-150A292 292 0 0 1 -60-286" fill="none" stroke="url(#sc-glare)" stroke-width="10" stroke-linecap="round"/>
+    <g class="sc-sh"><circle r="310" fill="url(#sc-sh)"/></g>
+    <circle r="297" fill="none" stroke="#6fb6ff" stroke-opacity=".26" stroke-width="2"/>
+    <circle r="293" fill="none" stroke="#ffa060" stroke-opacity=".13" stroke-width="2"/>
+    <circle r="301" fill="none" stroke="#000" stroke-width="5"/>
+    <g fill="none" stroke="#0a0a0a">
+      <path stroke-width="1.5" d="M-172 0H-10M10 0H172M0-172V-10M0 10V172"/>
+      <path stroke-width="7.5" d="M-300 0H-172M172 0H300M0 172V300"/>
+      <path stroke-width="2.6" d="M0-300V-172"/>
+      <g stroke-width="1.5"><path d="M-13 40H13"/><path d="M-10 80H10"/><path d="M-7 120H7"/><path d="M-4 20H4"/><path d="M-4 60H4"/><path d="M-4 100H4"/></g>
+    </g>
+    <g fill="#0a0a0a"><circle cx="-40" cy="0" r="2.7"/><circle cx="-80" cy="0" r="2.7"/><circle cx="-120" cy="0" r="2.7"/><circle cx="40" cy="0" r="2.7"/><circle cx="80" cy="0" r="2.7"/><circle cx="120" cy="0" r="2.7"/><circle cx="0" cy="-40" r="2.7"/><circle cx="0" cy="-80" r="2.7"/><circle cx="0" cy="-120" r="2.7"/></g>
+    <circle r="5" fill="#ff2020" opacity=".25"/><circle r="2" fill="#ff3b30"/>
+  </svg></div>
   <div class="vignette" id="vig"></div>
   <div class="top">
     <button class="pause" id="b-pause" aria-label="Menú">II</button>
@@ -160,6 +186,7 @@
 <div class="toast" id="toast"></div>
 <div class="loading" id="loading"><div class="spin"></div><span id="loading-t">Cargando…</span></div>
 
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script>window.PIUM_BUILD = "__BUILD__";</script>
 <script type="module" src="juego.js?v=__BUILD__"></script>
 </body>

@@ -72,7 +72,7 @@ input:focus{border-color:var(--cy)}
 .gun{flex:1;min-width:0;border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1.8);background:rgba(255,255,255,.06);border:3px solid rgba(255,255,255,.12);
   display:flex;flex-direction:column;gap:calc(var(--u)*1)}
 .gun.sel{border-color:var(--gc,var(--cy));box-shadow:0 0 calc(var(--u)*3) color-mix(in srgb,var(--gc,var(--cy)) 40%,transparent)}
-.gun img{width:100%;height:auto;display:block;margin-bottom:calc(var(--u)*.4)}
+.gun img{width:100%;height:auto;display:block;margin-bottom:calc(var(--u)*.4);transform:scale(1.22);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
 .gun small{color:var(--ye);font-weight:800;font-size:calc(var(--u)*1.9);letter-spacing:.08em;text-transform:uppercase}
 .gun h3{margin:0;font-size:calc(var(--u)*3.8);font-style:italic;color:var(--ink)}
 .gun p{margin:0;color:var(--mut);font-size:calc(var(--u)*2.05);min-height:3.9em;line-height:1.3}
@@ -87,12 +87,12 @@ input:focus{border-color:var(--cy)}
 .stats b{display:block;font-size:calc(var(--u)*5);color:var(--cy)} .stats span{color:var(--mut);font-size:calc(var(--u)*2.2);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 
 /* ---------- HUD ---------- */
-.scope{position:absolute;inset:0;pointer-events:none;display:none;
-  background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--u)*39),rgba(0,0,0,.55) calc(var(--u)*39.4),#000 calc(var(--u)*41))}
-.scope.on{display:block}
-.scope:before,.scope:after,.scope i{content:"";position:absolute;background:#0a0a0a}
-.scope:before{left:0;right:0;top:50%;height:2px;margin-top:-1px} .scope:after{top:0;bottom:0;left:50%;width:2px;margin-left:-1px}
-.scope i{left:50%;top:50%;width:calc(var(--u)*1.2);height:calc(var(--u)*1.2);margin:calc(var(--u)*-.6) 0 0 calc(var(--u)*-.6);border-radius:50%;background:#e11}
+.scope{position:absolute;inset:0;pointer-events:none;display:none}
+.scope.on{display:block;animation:scin .14s ease-out}
+.scope svg{width:100%;height:100%;display:block}
+.scope .sc-sh{animation:scsh 4.2s ease-in-out infinite}
+@keyframes scin{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+@keyframes scsh{0%,100%{transform:translate(-5px,3px)}50%{transform:translate(6px,-4px)}}
 .vignette{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
   background:radial-gradient(ellipse at center,transparent 45%,rgba(255,40,60,.75) 100%)}
 .vignette.hit{opacity:1;transition:none}

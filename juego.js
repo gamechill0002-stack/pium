@@ -99,7 +99,10 @@ async function startCamera() {
   if (Cam.on) return true;
   try {
     if (Q.get('video')) { cam.src = Q.get('video'); cam.loop = true; cam.muted = true; await cam.play(); Cam.on = true; return true; }
-    const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+    const st = await Promise.race([
+      navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } }),
+      new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('sin respuesta'), { name: 'Tiempo agotado' })), 20000)),
+    ]);
     cam.srcObject = st; await cam.play(); Cam.on = true; Cam.fail = ''; return true;
   } catch (e) { Cam.fail = (e && e.name) || 'error'; logErr('cámara', e); return false; }
 }
@@ -119,6 +122,10 @@ function initVision() {
       const want = Q.get('delegate') || 'GPU';
       try { Vision.lm = await mk(want); Vision.delegate = want; }
       catch (e) { logErr('IA GPU', e); Vision.lm = await mk('CPU'); Vision.delegate = 'CPU'; }
+      try {   // calentamiento: la primera detección compila la IA y tarda varios segundos
+        const c = document.createElement('canvas'); c.width = 320; c.height = 180; c.getContext('2d').fillRect(0, 0, 320, 180);
+        Vision.lm.detectForVideo(c, performance.now());
+      } catch (e) { logErr('IA calentamiento', e); }
       Vision.ready = true; return true;
     } catch (e) { logErr('IA', e); Vision.loading = null; return false; }
   })();

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<title>PIUM – Láser Tag AR</title>
+<link rel="stylesheet" href="estilo.css?v=__BUILD__">
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+
+<!-- ====== INICIO ====== -->
+<section id="s-home" class="screen on">
+  <div class="home-wrap">
+    <div class="brand">
+      <div class="logo">PIUM<span>!</span></div>
+      <div class="tag">LÁSER TAG AR</div>
+      <p class="lead">Tu celular es el láser. Tu casa es la arena.</p>
+    </div>
+    <div class="home-actions">
+      <label class="field"><span>Tu apodo</span>
+        <input id="nick" maxlength="12" autocomplete="off" placeholder="Jugador">
+      </label>
+      <button class="btn big cyan" id="b-duel">DUELO <small>1 contra 1</small></button>
+      <button class="btn big pink" id="b-solo">SOLO <small>contra drones</small></button>
+      <div class="row">
+        <button class="btn ghost" id="b-guns">Arma: <b id="home-gun">Rayo</b></button>
+        <button class="btn ghost" id="b-how">Cómo jugar</button>
+      </div>
+      <p class="safe">Juega en un lugar privado y despejado. No corras. Mira por dónde caminas.</p>
+      <p class="ver" id="ver"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ARMAS ====== -->
+<section id="s-guns" class="screen">
+  <div class="panel wide">
+    <h2>Elige tu láser</h2>
+    <div class="guns" id="gun-list"></div>
+    <button class="btn cyan" data-go="back">Listo</button>
+  </div>
+</section>
+
+<!-- ====== CÓMO JUGAR ====== -->
+<section id="s-how" class="screen">
+  <div class="panel wide">
+    <h2>Cómo jugar</h2>
+    <ol class="how">
+      <li><b>Duelo:</b> uno crea la sala y le pasa el código de 4 letras al otro. Los dos necesitan internet.</li>
+      <li>Sostén el celular <b>echado</b> (horizontal), como una cámara.</li>
+      <li>Apunta la mira al cuerpo de tu rival y presiona <b>FUEGO</b>. La cabeza hace más daño.</li>
+      <li><b>MIRA</b> acerca la imagen y da más precisión. <b>↻</b> recarga. <b>✹</b> lanza una bomba de pulso.</li>
+      <li>Cada uno tiene 500 de vida. Cada eliminación vale 1 punto. Gana quien tenga más puntos al acabar el tiempo.</li>
+      <li><b>Solo:</b> gira con el celular para encontrar los drones y destrúyelos antes de que disparen.</li>
+    </ol>
+    <button class="btn cyan" data-go="back">Entendido</button>
+  </div>
+</section>
+
+<!-- ====== SALA ====== -->
+<section id="s-lobby" class="screen">
+  <div class="panel wide">
+    <div id="lobby-choose">
+      <h2>Duelo 1 contra 1</h2>
+      <button class="btn big cyan" id="b-create">CREAR SALA</button>
+      <div class="or">o entra con un código</div>
+      <div class="row">
+        <input id="code-in" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters">
+        <button class="btn pink" id="b-join">ENTRAR</button>
+      </div>
+      <button class="btn ghost" data-go="home">Volver</button>
+    </div>
+    <div id="lobby-room" hidden>
+      <div class="code-box"><span>Código de la sala</span><b id="room-code">----</b></div>
+      <div class="players" id="players"></div>
+      <p class="status" id="lobby-status">Conectando…</p>
+      <div class="row">
+        <button class="btn ghost" id="b-leave">Salir</button>
+        <button class="btn ghost" id="b-guns2">Cambiar arma</button>
+        <button class="btn cyan" id="b-start" disabled>INICIAR</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HUD DE JUEGO ====== -->
+<section id="s-game" class="screen hud">
+  <div class="vignette" id="vig"></div>
+  <div class="top">
+    <button class="pause" id="b-pause" aria-label="Menú">II</button>
+    <div class="chip me"><span id="n-me">TÚ</span><b id="sc-me">0</b></div>
+    <div class="timer" id="timer">3:00</div>
+    <div class="chip foe" id="chip-foe"><span id="n-foe">RIVAL</span><b id="sc-foe">0</b>
+      <div class="foe-hp"><i id="foe-hp"></i></div></div>
+  </div>
+  <div class="bar hp"><b id="hp-n">500</b><div class="tube"><i id="hp-bar"></i></div><span>VIDA</span></div>
+  <div class="bar am"><b id="am-n">30</b><div class="tube"><i id="am-bar"></i></div><span>CARGA</span></div>
+
+  <div class="cross" id="cross">
+    <svg viewBox="-50 -50 100 100"><circle r="3" class="dot"/><g class="ticks">
+      <line x1="0" y1="-30" x2="0" y2="-14"/><line x1="0" y1="14" x2="0" y2="30"/>
+      <line x1="-30" y1="0" x2="-14" y2="0"/><line x1="14" y1="0" x2="30" y2="0"/></g>
+      <circle r="22" class="ring"/></svg>
+  </div>
+  <div class="hitmark" id="hitmark"><svg viewBox="-50 -50 100 100">
+    <line x1="-26" y1="-26" x2="-10" y2="-10"/><line x1="26" y1="-26" x2="10" y2="-10"/>
+    <line x1="-26" y1="26" x2="-10" y2="10"/><line x1="26" y1="26" x2="10" y2="10"/></svg></div>
+  <div class="floats" id="floats"></div>
+  <div class="arrow l" id="arr-l">◀</div><div class="arrow r" id="arr-r">▶</div>
+
+  <div class="pad left">
+    <button class="rb sm" id="b-nade">✹<i id="nade-n">2</i></button>
+    <button class="rb sm" id="b-reload">↻</button>
+    <button class="rb" id="b-aim">MIRA</button>
+  </div>
+  <div class="pad right">
+    <button class="rb fire" id="b-fire">FUEGO</button>
+  </div>
+
+  <div class="banner" id="banner"></div>
+  <div class="count" id="count"></div>
+  <div class="dead" id="dead"><b>ELIMINADO</b><span id="dead-t">Reapareces en 3</span></div>
+  <div class="hint" id="hint"></div>
+</section>
+
+<!-- ====== PAUSA ====== -->
+<section id="s-pause" class="screen over">
+  <div class="panel">
+    <h2>Menú</h2>
+    <button class="btn cyan" id="b-resume">Seguir jugando</button>
+    <button class="btn ghost" id="b-boxes">Marcar al rival: <b id="boxes-v">sí</b></button>
+    <button class="btn ghost" id="b-sound">Sonido: <b id="sound-v">sí</b></button>
+    <button class="btn ghost" id="b-gyro">Girar sensor 90° <b id="gyro-v"></b></button>
+    <button class="btn pink" id="b-quit">Salir de la partida</button>
+    <p class="diag" id="diag"></p>
+  </div>
+</section>
+
+<!-- ====== RESULTADO ====== -->
+<section id="s-result" class="screen over">
+  <div class="panel wide">
+    <h1 id="res-title">¡GANASTE!</h1>
+    <p class="res-score" id="res-score"></p>
+    <div class="stats" id="res-stats"></div>
+    <div class="row">
+      <button class="btn ghost" id="b-home">Inicio</button>
+      <button class="btn cyan" id="b-again">Jugar otra vez</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading"><div class="spin"></div><span id="loading-t">Cargando…</span></div>
+
+<script>window.PIUM_BUILD = "__BUILD__";</script>
+<script type="module" src="juego.js?v=__BUILD__"></script>
+</body>
+</html>

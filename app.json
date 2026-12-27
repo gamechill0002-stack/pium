@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "PIUM",
+    "slug": "pium",
+    "scheme": "pium",
+    "version": "0.1.0",
+    "orientation": "landscape",
+    "icon": "./icono.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B1020",
+    "splash": { "image": "./splash.png", "resizeMode": "contain", "backgroundColor": "#0B1020" },
+    "android": {
+      "package": "pe.pium.lasertag",
+      "versionCode": 1,
+      "adaptiveIcon": { "foregroundImage": "./icono-frente.png", "backgroundColor": "#0B1020" },
+      "permissions": ["android.permission.CAMERA", "android.permission.VIBRATE", "android.permission.INTERNET"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO", "android.permission.ACCESS_FINE_LOCATION", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW"],
+      "allowBackup": false
+    },
+    "plugins": []
+  }
+}

@@ -196,25 +196,29 @@ function box(w, h, d, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(new THR
 function cyl(r1, r2, l, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, l, 20), m); o.rotation.x = Math.PI / 2; o.position.set(x, y, z); return o; }
 function buildGun(key) {
   const G_ = GUNS[key], g = new THREE.Group(), col = new THREE.Color(G_.color);
-  const dark = new THREE.MeshStandardMaterial({ color: 0x1a2036, metalness: .7, roughness: .32 });
-  const mid = new THREE.MeshStandardMaterial({ color: 0x4a5680, metalness: .55, roughness: .4 });
-  const white = new THREE.MeshStandardMaterial({ color: 0xe9eefc, metalness: .2, roughness: .5 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x161b2e, metalness: .75, roughness: .3 });
+  const mid = new THREE.MeshStandardMaterial({ color: 0x3d4870, metalness: .6, roughness: .38 });
+  const white = new THREE.MeshStandardMaterial({ color: 0xeef2ff, metalness: .15, roughness: .45 });
   const glow = new THREE.MeshBasicMaterial({ color: col });
+  const cell = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .75 });
   const L = G_.len, br = G_.br;
-  g.add(box(.085, .1, L * .62, dark, 0, 0, -L * .2));                     // cuerpo
-  g.add(box(.092, .045, L * .44, white, 0, .035, -L * .16));              // carcasa superior
-  g.add(cyl(br, br * 1.1, L * .6, mid, 0, .005, -L * .72));               // cañón
-  g.add(cyl(br * 1.55, br * 1.55, .04, dark, 0, .005, -L * .98));         // boca
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(br * 1.25, .006, 8, 24), glow); ring.position.set(0, .005, -L * 1.005); g.add(ring);
-  for (const s of [-1, 1]) g.add(box(.006, .018, L * .5, glow, s * .046, .0, -L * .2));   // líneas de energía
-  for (let i = 0; i < 3; i++) g.add(cyl(br * 1.32, br * 1.32, .012, glow, 0, .005, -L * (.5 + i * .12)));  // bobinas
-  const grip = box(.06, .15, .07, dark, 0, -.1, .02); grip.rotation.x = -.28; g.add(grip);
-  g.add(box(.05, .03, .1, mid, 0, -.065, -L * .3));                       // guardamonte
-  g.add(box(.012, .03, .012, dark, 0, .075, -L * .38)); g.add(box(.008, .008, .008, glow, 0, .094, -L * .38));  // mira
-  g.add(box(.05, .028, .012, dark, 0, .07, .04));
-  if (key === 'rayo') g.add(box(.06, .08, .16, dark, 0, -.01, .2));       // culata
-  if (key === 'trueno') { g.add(cyl(br * .5, br * .5, L * .5, glow, 0, .005, -L * .7)); g.add(box(.11, .06, .14, mid, 0, -.02, .12)); }
-  const mz = new THREE.Object3D(); mz.position.set(0, .005, -L * 1.03); g.add(mz); g.userData.muzzle = mz;
+  const cap = (r, l, m, x, y, z, sy = 1) => { const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 16), m); o.rotation.x = Math.PI / 2; o.scale.set(1, 1, sy); o.position.set(x, y, z); return o; };
+  g.add(box(.066, .078, L * .56, dark, 0, -.004, -L * .2));                // cuerpo
+  g.add(cap(.04, L * .4, white, 0, .03, -L * .2, .8));                     // carcasa superior redondeada
+  g.add(cyl(br * 1.5, br * 1.7, L * .3, mid, 0, .004, -L * .6));           // funda del cañón
+  g.add(cyl(br, br, L * .5, dark, 0, .004, -L * .78));                     // cañón
+  g.add(cyl(br * 1.5, br * 1.3, .035, dark, 0, .004, -L * 1.01));          // boca
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(br * 1.25, .005, 8, 28), glow); ring.position.set(0, .004, -L * 1.03); g.add(ring);
+  for (let i = 0; i < 3; i++) g.add(cyl(br * 1.2, br * 1.2, .01, glow, 0, .004, -L * (.8 + i * .06)));   // bobinas
+  for (const s of [-1, 1]) g.add(box(.004, .012, L * .42, glow, s * .0345, .004, -L * .2));                // líneas de energía
+  g.add(cyl(.02, .02, L * .22, cell, 0, -.052, -L * .42));                 // celda de energía
+  const grip = box(.048, .13, .058, dark, 0, -.095, .03); grip.rotation.x = -.3; g.add(grip);
+  g.add(box(.012, .012, .09, mid, 0, -.05, -L * .1));                      // guardamonte
+  g.add(box(.01, .026, .01, dark, 0, .07, -L * .36)); g.add(box(.007, .007, .007, glow, 0, .086, -L * .36));   // mira delantera
+  g.add(box(.04, .022, .01, dark, 0, .066, .0));                           // mira trasera
+  if (key === 'rayo') g.add(box(.05, .06, .08, dark, 0, -.01, .12));
+  if (key === 'trueno') { g.add(cyl(br * .5, br * .5, L * .52, glow, 0, .004, -L * .76)); g.add(box(.08, .05, .08, mid, 0, -.02, .1)); }
+  const mz = new THREE.Object3D(); mz.position.set(0, .004, -L * 1.05); g.add(mz); g.userData.muzzle = mz;
   const flash = new THREE.Mesh(new THREE.SphereGeometry(br * 2.6, 12, 8), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   flash.position.copy(mz.position); g.add(flash); g.userData.flash = flash;
   return g;
@@ -612,8 +616,8 @@ function frame(now) {
     const a = G.aim ? 1 : 0; R.aimK = (R.aimK || 0) + (a - (R.aimK || 0)) * Math.min(1, dt * 12);
     R.recoil = Math.max(0, R.recoil - dt * 9); R.reloadK += ((G.reloadUntil ? 1 : 0) - R.reloadK) * Math.min(1, dt * 10);
     const dead = now < G.deadUntil ? 1 : 0, sway = Math.sin(now / 520) * .004, t = R.aimK;
-    R.gun.position.set((.2 + sway) * (1 - t), -.2 * (1 - t) - .098 * t - R.reloadK * .16 - dead * .5, -.5 * (1 - t) - .4 * t + R.recoil * .05);
-    R.gun.rotation.set(.03 * (1 - t) + R.recoil * .09 - R.reloadK * .7, .13 * (1 - t), -.04 * (1 - t) + R.reloadK * .3);
+    R.gun.position.set((.21 + sway) * (1 - t), -.19 * (1 - t) - .135 * t - R.reloadK * .16 - dead * .5, -.6 * (1 - t) - .58 * t + R.recoil * .05);
+    R.gun.rotation.set(.05 * (1 - t) + R.recoil * .09 - R.reloadK * .7, .2 * (1 - t), -.05 * (1 - t) + R.reloadK * .3);
     const fl = R.gun.userData.flash.material; fl.opacity = Math.max(0, fl.opacity - dt * 14);
     for (let i = R.beams.length - 1; i >= 0; i--) { const b = R.beams[i], kk = (now - b.userData.t0) / b.userData.life; if (kk >= 1) { R.scene.remove(b); b.material.dispose(); R.beams.splice(i, 1); } else b.material.opacity = 1 - kk; }
     if (G.mode === 'solo') soloTick(now, dt);
@@ -684,5 +688,5 @@ function initUI() {
   window.addEventListener('keyup', e => { if (e.key === ' ') G.firing = false; });
   refreshPrefs();
 }
-window.pium = { back, G, Vision, Net, R, S, Lobby, diag: diagText, takeDamage };
+window.pium = { back, G, Vision, Net, R, S, Lobby, Ori, diag: diagText, takeDamage };
 initUI(); init3D(); show('home'); requestAnimationFrame(frame);
